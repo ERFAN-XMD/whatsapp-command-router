@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp-command-router",
+  "version": "1.0.0",
+  "description": "Fast prefix command router for WhatsApp and chat bots with aliases and help output.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/basic.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "nodejs",
+    "javascript",
+    "command-router"
+  ],
+  "author": "Erfan Ahmed",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

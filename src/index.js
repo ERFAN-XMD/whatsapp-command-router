@@ -1,0 +1,7 @@
+function createRouter(options={}){const prefix=options.prefix||'.';const commands=new Map();
+function register(name,handler,meta={}){if(!name||typeof handler!=='function')throw new TypeError('name and handler are required');const entry={name:name.toLowerCase(),handler,description:meta.description||'',usage:meta.usage||`${prefix}${name}`};commands.set(entry.name,entry);for(const a of meta.aliases||[])commands.set(String(a).toLowerCase(),entry);return entry;}
+function parse(text){if(typeof text!=='string'||!text.startsWith(prefix))return null;const body=text.slice(prefix.length).trim();if(!body)return null;const parts=body.split(/\s+/);return{command:parts[0].toLowerCase(),args:parts.slice(1),text:parts.slice(1).join(' ')};}
+async function dispatch(text,ctx={}){const parsed=parse(text);if(!parsed)return{ok:false,reason:'not-a-command'};const entry=commands.get(parsed.command);if(!entry)return{ok:false,reason:'unknown-command',command:parsed.command};const result=await entry.handler({...ctx,...parsed});return{ok:true,command:entry.name,result};}
+function help(){const seen=new Set();const lines=[];for(const e of commands.values()){if(seen.has(e.name))continue;seen.add(e.name);lines.push(`${e.usage}${e.description?' - '+e.description:''}`);}return lines.sort().join('\n');}
+return{register,parse,dispatch,help,list:()=>[...new Set([...commands.values()].map(e=>e.name))]};}
+module.exports={createRouter};
